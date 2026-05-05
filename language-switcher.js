@@ -3,12 +3,10 @@ function getTxt(key) {
     if (typeof translations !== 'undefined' && translations[lang] && translations[lang][key]) {
         return translations[lang][key];
     }
-    return key; // Devuelve la llave si no encuentra traducción
+    return key;
 }
 
-/**
- * Procesa el cambio de idioma y actualiza la persistencia
- */
+/* Procesa el cambio de idioma y actualiza */
 function setLanguage(lang) {
     localStorage.setItem("preferred_lang", lang);
     applyTranslations(lang);
@@ -17,24 +15,21 @@ function setLanguage(lang) {
     if (dropdown) dropdown.classList.add('dropdown-hidden');
 }
 
-/**
- * Recorre el DOM para traducir elementos con atributos data-i18n
- */
+/* Recorre el DOM para traducir elementos con atributos data-i18n */
 function applyTranslations(lang) {
     if (typeof translations === 'undefined') {
         console.error("El archivo translations.js no ha sido cargado.");
         return;
     }
 
-    // 1. Traducir textos internos (innerText) y Títulos (title)
+    // Traducir textos internos y Totulos
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang] && translations[lang][key]) {
-            // Caso especial: Elementos que usan 'title' (como el botón + o el de ayuda)
+            // Casos raros Elementos que usan 'title' (como el botn + o el de ayuda)
             if (el.id === 'add-schedule-btn' || el.id === 'main-support-btn' || el.hasAttribute('title')) {
                 el.setAttribute('title', translations[lang][key]);
-                // Si el botón tiene texto además del icono, lo traducimos también
                 const span = el.querySelector('span');
                 if (span) span.innerText = translations[lang][key];
             } else {
@@ -43,7 +38,7 @@ function applyTranslations(lang) {
         }
     });
 
-    // 2. Traducir Placeholders de formularios (INPUTs y TEXTAREAs)
+    // Traduce Placeholders de formularios INPUTs y TEXTAREAs
     const placeholders = document.querySelectorAll('[data-i18n-placeholder]');
     placeholders.forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
@@ -52,16 +47,14 @@ function applyTranslations(lang) {
         }
     });
 
-    // 3. Actualizar el texto del botón selector de idioma
+    // Actualizar el texto del botn selector de idioma
     const btnText = document.getElementById('current-lang-text');
     if (btnText) {
         btnText.innerText = lang === 'en' ? 'English' : 'Español';
     }
 }
 
-/**
- * Manejo de eventos para el menú desplegable
- */
+/* Manejo de eventos para el menú desplegable */
 document.addEventListener('click', (e) => {
     const dropdown = document.getElementById('lang-dropdown');
     if (!dropdown) return;
@@ -75,9 +68,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-/**
- * Inicialización al cargar el DOM
- */
+/*Inicialización al cargar el DOM */
 document.addEventListener('DOMContentLoaded', () => {
     const savedLang = localStorage.getItem("preferred_lang") || 'en';
     applyTranslations(savedLang);

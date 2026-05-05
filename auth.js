@@ -1,4 +1,4 @@
-/* CHECKS IF AUTHENTICATED */
+/* REVISA SI ESTAMOS LOGUEADOS*/
 
 function checkAuth() {
     const user = localStorage.getItem("user_name");

@@ -1,6 +1,4 @@
-/**
- * FOOTER MODULAR - HorariosAca
- */
+/* FOOTER MODULAR  */
 function renderFooter() {
     const footerContainer = document.getElementById('main-footer');
     if (!footerContainer) return;
@@ -15,7 +13,7 @@ function renderFooter() {
 
     footerContainer.innerHTML = footerHTML;
 
-    // Aplicar traducción al footer
+    // TRANSLATE
     const savedLang = localStorage.getItem("preferred_lang") || 'en';
     if (typeof applyTranslations === "function") {
         applyTranslations(savedLang); 

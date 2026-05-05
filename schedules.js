@@ -18,7 +18,7 @@ function renderScheduleTable() {
         container.innerHTML = `<p data-i18n="no_schedules_msg">No schedules found. Click the + button to create one.</p>`;
         return;
     }
-
+ /** TABLA DE GESTION DE HORARIOS, ID NOMBRE, FECHA, y las acciones, borrar editar duplicar etc */
     const tableHTML = `
         <table class="schedule-table">
             <thead>
@@ -56,7 +56,7 @@ function renderScheduleTable() {
     }
 }
 
-// --- FUNCTIONS ---
+// --- ACCIONES, duplicar horario, editar, borrar ---
 
 function duplicateSchedule(id) {
     const original = userSchedules.find(s => s.id === id);

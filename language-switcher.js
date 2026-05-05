@@ -16,13 +16,14 @@ function setLanguage(lang) {
 }
 
 /* Recorre el DOM para traducir elementos con atributos data-i18n */
+/* data-i18n debe ser anadido a todo lo que va a ser traducido */
 function applyTranslations(lang) {
     if (typeof translations === 'undefined') {
         console.error("El archivo translations.js no ha sido cargado.");
         return;
     }
 
-    // Traducir textos internos y Totulos
+    // Traducir textos internos y TItulos
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(el => {
         const key = el.getAttribute('data-i18n');

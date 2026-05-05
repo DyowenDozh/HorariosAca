@@ -2,7 +2,7 @@
  SUPPORT WHATSAPP & EMAIL
  */
 
-// Función auxiliar (asegúrate de tenerla en language-switcher.js o aquí si no es global)
+// Función auxiliar
 function getTxt(key) {
     const lang = localStorage.getItem("preferred_lang") || 'en';
     return (translations[lang] && translations[lang][key]) ? translations[lang][key] : key;
@@ -10,7 +10,7 @@ function getTxt(key) {
 
 function renderSupportWidget() {
     const body = document.body;
-    
+    // caracteristicas y links a donde llevan
     const widgetHTML = `
         <div id="support-wrapper">
             <div id="support-options" class="hidden">

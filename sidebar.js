@@ -6,7 +6,7 @@ function renderSidebar() {
         expand: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
         collapse: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`
     };
-
+/** A DONDE NOS LLEVA Y CARACTERISTICAS DE LOS BOTONES EN EL SIDEBAR */
     const sidebarHTML = `
         <aside id="main-sidebar" class="sidebar-expanded">
             <div class="sidebar-header">
@@ -55,7 +55,7 @@ function renderSidebar() {
     applyTranslations(savedLang);
 }
 
-
+/** COSAS DE ICONOS DEL SIDEABR */
 function setupSidebarLogic(icons) {
     const sidebar = document.getElementById('main-sidebar');
     const toggleBtn = document.getElementById('toggle-sidebar');
@@ -72,22 +72,22 @@ function setupSidebarLogic(icons) {
             }
         });
     }
-
+/** BOTON DE LOGOUT */
     const logoutBtn = document.getElementById('logout-btn');
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
-            // 1. Guardamos el idioma antes de borrar todo
+            //  Guardamos el idioma antes de borrar todo
             const currentLang = localStorage.getItem("preferred_lang");
 
-            // 2. Limpiamos los datos de sesión (usuario, tipo de plan, etc.)
+            //  Limpiamos los datos de sesión (usuario, tipo de plan, etc.)
             localStorage.clear();
 
-            // 3. Restauramos el idioma para que el Home no salga en el idioma equivocado
+            //  Restauramos el idioma para que el Home no salga en el idioma equivocado
             if (currentLang) {
                 localStorage.setItem("preferred_lang", currentLang);
             }
 
-            // 4. Redirigimos al Home
+            //  Redirigimos al Home
             window.location.href = "index.html";
         });
     }

@@ -1,4 +1,4 @@
-/* FOOTER MODULAR  */
+/* FOOTER MODULAR */
 function renderFooter() {
     const footerContainer = document.getElementById('main-footer');
     if (!footerContainer) return;

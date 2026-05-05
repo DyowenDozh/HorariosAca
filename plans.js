@@ -30,4 +30,5 @@ function showPremiumDetails() {
                   "3. " + getTxt('premium_feat_3');
     
     alert(details);
+    /**creo que este es sencillo de entender, solo es la seleccioin de plan, pago y demas */
 }

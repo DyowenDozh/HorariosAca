@@ -1,4 +1,4 @@
-/* SIDEBAR O MAINMENU AFTER LOGIN CSS*/
+/* BARRA LATERAL O MAIN MENU AFTER LOGIN*/
 #main-sidebar {
     height: 100vh;
     background-color: #564AC6;
@@ -15,13 +15,13 @@
 .sidebar-expanded { width: 250px; }
 .sidebar-collapsed { width: 70px; }
 
-/* TEXT VISIBILITY COLLAPSED */
+/* OCULTA los TEXTOS CUANDO SE COLAPSA EL SIDEBAR */
 .sidebar-collapsed span, 
 .sidebar-collapsed .logo-text {
     display: none;
 }
 
-/* SIDEBAR ITEMS */
+/* SIDEBAR ITEMS >>>*/
 .sidebar-nav ul {
     list-style: none;
     padding: 0;
@@ -45,6 +45,7 @@
 .sidebar-nav a:hover, .sidebar-nav a.active {
     background-color: #443BA5;
 }
+/* SIDEBAR ITEMS <<<*/
 
 /* AJUSTA MAIN depende SIDEBAR>>>*/
 .internal-content {
@@ -58,12 +59,12 @@
 }
 /* AJUSTA MAIN depende SIDEBAR<<<*/
 
-/* TOGGLE ON OFF SIDEBAR>>>*/
+/* QUE PASA CUANDO SE OCULTA O MUESTRA EL SIDEBAR>>>*/
 
 #toggle-sidebar {
     background: transparent;
     border: none;
-    color: #FFFFFF; /* Blanco puro para contraste */
+    color: #FFFFFF; 
     cursor: pointer;
     padding: 5px;
     display: flex;
@@ -91,9 +92,9 @@
     justify-content: center;
     padding: 20px 0;
 }
-/* TOGGLE ON OFF SIDEBAR<<<*/
+/* QUE PASA CUANDO SE OCULTA O MUESTRA EL SIDEBAR<<<*/
 
-/* TABLA DE TIEMPO ADMIN HORARIOS >>>*/
+/* TABLA DE HORARIOS BOTONES Y MATERIAS en VIEW >>>*/
 .table-container {
     background: white;
     padding: 20px;
@@ -145,15 +146,14 @@
 
 .timetable {
     display: grid;
-    /* 80px para la columna de la hora, y el resto se divide en 5 partes iguales */
     grid-template-columns: 80px repeat(5, 1fr); 
     border: 1px solid #ddd;
-    min-width: 700px; /* Asegura que no se encoja demasiado */
+    min-width: 700px; 
     background-color: white;
 }
 
 .timetable-header, .time-slot {
-    background-color: #564AC6; /* Tu morado principal */
+    background-color: #564AC6; 
     color: white;
     padding: 12px;
     text-align: center;
@@ -171,7 +171,7 @@
     background-color: #fff;
 }
 
-/* Las "tarjetas" de las materias dentro de cada celda */
+/* MATERIAS EN CADA CELDA */
 .subject-card {
     background-color: #f0ebff;
     border-left: 4px solid #564AC6;
@@ -184,7 +184,7 @@
 }
 /* TABLA DE TIEMPO ADMIN HORARIOS <<<*/
 
-/*MODAL VER*/
+/*MODAL //VENTANA QUE SE DESPLIEGA ARRIBA>>>*/
 .modal-hidden {
     display: none !important;
 }
@@ -193,7 +193,7 @@
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); /* Fondo oscuro transparente */
+    background-color: rgba(0, 0, 0, 0.6);
     z-index: 4000;
     display: flex;
     justify-content: center;
@@ -208,9 +208,9 @@
     padding: 30px;
     position: relative;
 }
-/*FIN MODAL VER*/
+/*MODAL //VENTANA QUE SE DESPLIEGA ARRIBA<<<*/
 
-/* BOTON CREAR (+) */
+/* BOTON CREAR (+) >>>*/
 #add-schedule-btn {
     position: fixed;
     bottom: 150px; 
@@ -236,8 +236,10 @@
     background-color: #443BA5;
     transform: rotate(90deg) scale(1.1);
 }
+/* BOTON CREAR (+) <<<*/
 
-/*ARREGLO X CERRAR VIEW*/
+
+/*ARREGLO X CERRAR VIEW >>>*/
 #close-modal, #close-view {
     background: none;
     border: none;
@@ -253,8 +255,10 @@
     color: #ff4d4d;
     transform: scale(1.2);
 }
+/*ARREGLO X CERRAR VIEW es pa que se vea mas bonito <<<*/
 
-/* PLANS SELECTION STYLES */
+
+/* SELECCION DE PLAN >>> */
 .plans-grid {
     display: flex;
     justify-content: center;
@@ -279,7 +283,7 @@
     border-color: #CCACF5;
 }
 
-/* Featured (Premium) Styling */
+/* PREMIUM */
 .plan-card.featured {
     border-color: #564AC6;
     box-shadow: 0 10px 30px rgba(86, 74, 198, 0.15);
@@ -298,7 +302,7 @@
     font-weight: bold;
 }
 
-/* Typography and Price */
+/* PRECIO Y TIPOGRAFIA */
 .plan-card h2 {
     color: #444;
     margin-bottom: 10px;
@@ -316,7 +320,7 @@
     color: #888;
 }
 
-/* Features List */
+/* CARACTERISTICAS */
 .plan-features {
     list-style: none;
     padding: 0;
@@ -335,7 +339,7 @@
     text-decoration: line-through;
 }
 
-/* Buttons */
+/* BOTONES */
 .btn-select {
     width: 100%;
     padding: 15px;
@@ -368,7 +372,7 @@
     cursor: pointer;
 }
 
-/* PLANS SELECTION STYLES ABOVE */
+/* SELECCION DE PLAN <<< */
 
 /* BASURA >>> */
 .empty-state {
@@ -400,7 +404,7 @@
 }
 /* BASURA <<< */
 
-/* Contenedor del selector */
+/* Contenedor del selector IDIOMA>>>*/
 .lang-selector {
     position: relative;
     display: inline-block;
@@ -447,3 +451,4 @@
 #current-lang-text {
     color: white !important;
 }
+/*  selector IDIOMA<<<*/

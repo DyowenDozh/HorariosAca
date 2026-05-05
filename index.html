@@ -19,11 +19,11 @@
 </head>
 <body>
 
-    <!-- Contenedor del Navbar Modular -->
+    <!-- CONTENEDOR NAVBAR  MODULAR -->
     <header id="main-navbar"></header>
 
     <main class="home-main">
-        <!-- Cuadro de texto superior izquierdo -->
+        <!-- TEXTO SUP IZQUIERDO -->
         <section class="hero-intro">
             <div class="purple-banner-main">
                 <h2 data-i18n="home_hero_title">Programa para crear Horario Académico:</h2>
@@ -36,9 +36,9 @@
             </div>
         </section>
     
-        <!-- Contenedor Carrusel + Info Premium -->
+        <!-- CARRUSEL E INFO PREMIUM -->
         <section class="promo-section">
-            <!-- Carrusel de imágenes -->
+            <!-- IMAGENES DEL CARRUSEL -->
             <div class="carousel-container">
                 <div class="carousel-slide">
                     <img src="img/horario1.jpg" alt="Ejemplo 1">
@@ -47,7 +47,7 @@
                 </div>
             </div>
     
-            <!-- Cuadro morado de ventajas Premium -->
+            <!-- VENTAJAS PREMIUM -->
             <div class="purple-premium-box">
                 <a href="plans.html" class="premium-link" data-i18n="home_premium_click">
                     ¡Da clic aquí, para obtener tu plan Premium!
@@ -77,20 +77,20 @@
         </section>
     </main>
 
-    <!-- Contenedor del Footer Modular -->
+    <!-- FOOTER MODULAR-->
     <footer id="main-footer"></footer>
 
-    <!-- SCRIPTS EN ORDEN DE EJECUCIÓN -->
+    <!-- SCRIPTS EN ORDEN DE EJECUCIÓN IMPORTANTE!!! TIENEN QUE IR EN ESTE ORDEN -->
     
-    <!-- 1. Generadores de UI -->
+    <!-- MODULARES-->
     <script src="navbar.js"></script>
     <script src="footer.js"></script>
     
-    <!-- 2. Diccionario y Lógica de Idioma -->
+    <!-- TRANSLATE -->
     <script src="translations.js"></script>
     <script src="language-switcher.js"></script>
 
-    <!-- 3. Interruptor de persistencia -->
+    <!-- PERSISTENCIA IDIOMA-->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem("preferred_lang") || 'en';
@@ -104,7 +104,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Lógica del Carrusel Automático para HorariosAca
+            // Carrusel Automatico
             let currentSlide = 0;
             const slides = document.querySelectorAll('.carousel-slide img');
             
@@ -131,7 +131,7 @@
                     img.style.display = index === 0 ? 'block' : 'none';
                 });
                 
-                // Cambiar cada 3 segundos (3000ms)
+                // Cambiar cada 3 segundos
                 setInterval(nextSlide, 3000);
             }
 

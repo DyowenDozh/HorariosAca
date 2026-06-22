@@ -1,8 +1,3 @@
-// Datos simulados de usuario registrados en el sistema, NO TENMOS DB UNIDA AL FRONT AUN
-const USER_DB = "admin@horariosaca.com";
-const PASSWORD_DB = "admin";
-const USER_NAME = "Admin Admin"; 
-
 // Referencias a elementos del formulario en el HTML
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
@@ -13,7 +8,7 @@ const globalMessage = document.getElementById("globalMessage");
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Evento que se ejecuta al enviar el formulario de login
-loginForm.addEventListener("submit", function(e) {
+loginForm.addEventListener("submit", async function(e) {
     e.preventDefault(); 
 
     // Obtiene y limpia los valores ingresados por el usuario
@@ -38,19 +33,33 @@ loginForm.addEventListener("submit", function(e) {
 
     // Verifica credenciales si todas las validaciones son correctas
     if (isValid) {
-             // Comprueba si el usuario y contraseña coinciden con la base de datos simulada
-        if (emailValue === USER_DB && passwordValue === PASSWORD_DB) {
-            // Guarda el nombre del usuario en localStorage
-            localStorage.setItem("user_name", USER_NAME);
-            globalMessage.innerText = "Authenticating...";
-            globalMessage.style.color = "green";
-
-            // Redirecciona al dashboard después de 1.5 segundos
-            setTimeout(() => {
-                window.location.href = "dashboard.html";
-            }, 1500);
-        } else {
-            alert("Invalid email or password. Please try again.");
+        try {
+            const res = await fetch("http://localhost:8080/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: emailValue,
+                    password: passwordValue
+                })
+            });
+    
+            const data = await res.json();
+    
+            if (res.ok) {
+                localStorage.setItem("user_name", data.user_name);
+                localStorage.setItem("user_id", data.user_id);
+                globalMessage.innerText = "Authenticating...";
+                globalMessage.style.color = "green";
+                setTimeout(() => window.location.href = "dashboard.html", 1500);
+    
+            } else {
+                globalMessage.innerText = data.error || "Invalid email or password.";
+                globalMessage.style.color = "red";
+            }
+    
+        } catch (err) {
+            globalMessage.innerText = "Could not connect to server.";
+            globalMessage.style.color = "red";
         }
     }
 });

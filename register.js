@@ -5,12 +5,6 @@ const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 const globalMessage = document.getElementById("globalMessage");
 
-// Base de datos simulada de usuarios existentes (Mock)
-const EXISTING_USERS = [
-    "admin@horariosaca.com",
-    "daniela@horariosaca.com",
-    "jaime@horariosaca.com"
-];
 
 // Expresión regular corregida (requiere extensión de dominio válida, ej: .com, .org)
 const emailRegex = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
@@ -36,7 +30,7 @@ document.querySelectorAll('.toggle-password').forEach(button => {
 });
 
 // Evento de envío de formulario
-registerForm.addEventListener("submit", function(e) {
+registerForm.addEventListener("submit", async function(e) {
     e.preventDefault(); 
 
     const emailValue = emailInput.value.trim().toLowerCase();
@@ -51,11 +45,6 @@ registerForm.addEventListener("submit", function(e) {
         showError("email", getTxt("error_invalid_email") || "Invalid email address format");
         isValid = false;
     } 
-    // 2. Validación de cuenta ya existente
-    else if (EXISTING_USERS.includes(emailValue)) {
-        showError("email", getTxt("error_email_exists") || "This email is already registered");
-        isValid = false;
-    }
 
     // 3. Validación de la complejidad de la contraseña
     if (passwordValue.length < 12) {
@@ -81,11 +70,39 @@ registerForm.addEventListener("submit", function(e) {
     if (isValid) {
         globalMessage.innerText = getTxt("msg_registering") || "Creating account...";
         globalMessage.style.color = "green";
-
-        setTimeout(() => {
-            localStorage.setItem("user_name", emailValue.split('@')[0]);
-            window.location.href = "dashboard.html";
-        }, 1500);
+    
+        try {
+            const res = await fetch("http://localhost:8080/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: emailValue,
+                    password: passwordValue,
+                    nombre: emailValue.split('@')[0]
+                })
+            });
+    
+            const data = await res.json();
+    
+            if (res.ok) {
+                globalMessage.innerText = "Account created! Redirecting...";
+                globalMessage.style.color = "green";
+                setTimeout(() => window.location.href = "login.html", 1500);
+    
+            } else if (res.status === 409) {
+                // Email ya registrado
+                showError("email", data.error || "This email is already registered");
+                globalMessage.innerText = "";
+    
+            } else {
+                globalMessage.innerText = "Something went wrong. Try again.";
+                globalMessage.style.color = "red";
+            }
+    
+        } catch (err) {
+            globalMessage.innerText = "Could not connect to server.";
+            globalMessage.style.color = "red";
+        }
     }
 });
 

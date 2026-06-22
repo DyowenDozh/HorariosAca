@@ -452,3 +452,98 @@
     color: white !important;
 }
 /*  selector IDIOMA<<<*/
+
+
+/*Settings Account*/
+
+.settings-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: var(--color-surface, #fff);
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.form-group input {
+    width: 100% !important;
+    padding: 10px 14px !important;
+    border: 1.5px solid #ddd !important;
+    border-radius: 8px !important;
+    font-size: 1rem !important;
+    background: #fff !important;
+    color: #222 !important;
+    transition: border 0.2s !important;
+    box-sizing: border-box !important;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+/* Campos de solo lectura ID, email, fecha — se ven como texto, no input */
+.form-group input[readonly] {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #222 !important;
+    cursor: default !important;
+    pointer-events: none !important;
+    outline: none !important;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #7c3aed;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #5b21b6;
+}
+
+.btn-delete-account {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: #dc2626;
+    border: 1.5px solid #dc2626;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+}
+
+.btn-delete-account:hover {
+    background: #dc2626;
+    color: #fff;
+}
